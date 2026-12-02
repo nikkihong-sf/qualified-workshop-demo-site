@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product - Acme Analytics Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal: #3BADA7; --teal-dark: #2E8C87; --teal-light: #E5F5F4;
+      --navy: #1A2E45; --gray-700: #374151; --gray-500: #6B7280;
+      --gray-300: #D1D5DB; --gray-100: #F3F4F6; --hero-bg: #EBF0F7; --white: #FFFFFF;
+    }
+    body { font-family: 'Inter', sans-serif; color: var(--navy); background: var(--white); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    nav {
+      position: sticky; top: 0; z-index: 100; background: var(--white);
+      border-bottom: 1px solid rgba(0,0,0,0.06); padding: 0 48px;
+      height: 68px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-size: 22px; font-weight: 800; color: var(--navy); }
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-links a { font-size: 15px; font-weight: 500; color: var(--gray-700); transition: color 0.15s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--teal); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 28px; border-radius: 100px; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+    .btn-primary { background: var(--teal); color: var(--white); }
+    .btn-primary:hover { background: var(--teal-dark); }
+
+    /* Hero */
+    .page-hero { padding: 80px 48px; background: var(--hero-bg); text-align: center; }
+    .hero-eyebrow { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 16px; }
+    .hero-heading { font-size: 52px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.1; color: var(--navy); margin-bottom: 20px; }
+    .hero-sub { font-size: 18px; color: var(--gray-500); line-height: 1.65; max-width: 580px; margin: 0 auto 36px; }
+
+    /* Section */
+    .section { padding: 80px 48px; }
+    .section-inner { max-width: 1120px; margin: 0 auto; }
+
+    /* Features grid */
+    .features-heading { font-size: 36px; font-weight: 800; letter-spacing: -0.6px; color: var(--navy); text-align: center; margin-bottom: 12px; }
+    .features-sub { font-size: 16px; color: var(--gray-500); text-align: center; max-width: 540px; margin: 0 auto 60px; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .feature-card { background: var(--gray-100); border-radius: 16px; padding: 28px; }
+    .feature-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--teal-light); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 16px; }
+    .feature-title { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .feature-desc { font-size: 14px; color: var(--gray-500); line-height: 1.65; }
+
+    /* How it works */
+    .hiw-section { background: var(--navy); padding: 80px 48px; }
+    .hiw-inner { max-width: 1120px; margin: 0 auto; }
+    .hiw-heading { font-size: 36px; font-weight: 800; letter-spacing: -0.6px; color: var(--white); text-align: center; margin-bottom: 12px; }
+    .hiw-sub { font-size: 16px; color: rgba(255,255,255,0.55); text-align: center; max-width: 480px; margin: 0 auto 56px; }
+    .hiw-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .hiw-step { text-align: center; }
+    .step-num { width: 48px; height: 48px; border-radius: 50%; background: var(--teal); color: var(--white); font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+    .step-title { font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+    .step-desc { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+    /* Use cases */
+    .use-cases { display: flex; flex-direction: column; gap: 72px; }
+    .use-case { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .use-case.reverse { direction: rtl; }
+    .use-case.reverse > * { direction: ltr; }
+    .uc-team { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 12px; }
+    .uc-heading { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; color: var(--navy); margin-bottom: 14px; }
+    .uc-body { font-size: 15px; color: var(--gray-500); line-height: 1.7; margin-bottom: 20px; }
+    .uc-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .uc-bullets li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--gray-700); }
+    .uc-bullets li::before { content: "✓"; color: var(--teal); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .uc-visual { background: var(--hero-bg); border-radius: 20px; padding: 32px; display: flex; align-items: center; justify-content: center; min-height: 300px; }
+
+    /* Integrations */
+    .integrations-section { background: var(--gray-100); padding: 80px 48px; }
+    .integrations-inner { max-width: 1120px; margin: 0 auto; text-align: center; }
+    .integrations-heading { font-size: 36px; font-weight: 800; letter-spacing: -0.6px; color: var(--navy); margin-bottom: 12px; }
+    .integrations-sub { font-size: 16px; color: var(--gray-500); max-width: 500px; margin: 0 auto 48px; }
+    .integrations-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .integration-badge { background: var(--white); border: 1px solid var(--gray-300); border-radius: 12px; padding: 20px 16px; font-size: 14px; font-weight: 600; color: var(--gray-700); }
+
+    /* CTA */
+    .cta-section { padding: 80px 48px; }
+    .cta-card { background: var(--hero-bg); border-radius: 28px; padding: 72px; text-align: center; max-width: 1120px; margin: 0 auto; }
+    .cta-heading { font-size: 40px; font-weight: 800; letter-spacing: -0.8px; color: var(--navy); margin-bottom: 14px; }
+    .cta-sub { font-size: 16px; color: var(--gray-500); max-width: 440px; margin: 0 auto 32px; line-height: 1.65; }
+
+    /* Footer */
+    footer { background: var(--navy); padding: 48px; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; }
+    .footer-logo { font-size: 20px; font-weight: 800; color: var(--white); }
+    .footer-links-row { display: flex; gap: 28px; }
+    .footer-links-row a { font-size: 13px; color: rgba(255,255,255,0.5); transition: color 0.15s; }
+    .footer-links-row a:hover { color: var(--white); }
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,0.3); margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); text-align: center; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="acme-landing.html" class="nav-logo">Acme</a>
+  <ul class="nav-links">
+    <li><a href="product.html" class="active">Product</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="customers.html">Customers</a></li>
+    <li><a href="acme-landing.html#resources">Resources</a></li>
+    <li><a href="acme-landing.html#about">About Us</a></li>
+  </ul>
+  <a href="#" class="btn btn-primary">Contact Us</a>
+</nav>
+
+<!-- Hero -->
+<div class="page-hero">
+  <p class="hero-eyebrow">The Platform</p>
+  <h1 class="hero-heading">One platform.<br>Every insight.</h1>
+  <p class="hero-sub">Acme brings together web analytics, audience data, and campaign attribution into a single workspace your whole team can use — no SQL required.</p>
+  <a href="#" class="btn btn-primary">See it in action</a>
+</div>
+
+<!-- Core Features -->
+<section class="section">
+  <div class="section-inner">
+    <h2 class="features-heading">Built for teams who move on data</h2>
+    <p class="features-sub">Six core capabilities that give every team a complete picture of digital performance.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Web & Digital Analytics</div>
+        <p class="feature-desc">Track pageviews, sessions, bounce rates, and engagement across every touchpoint. Filter by any dimension in real time — no data warehouse required.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔀</div>
+        <div class="feature-title">Funnel Analysis</div>
+        <p class="feature-desc">Build multi-step funnels in minutes. See exactly where prospects drop off, segment by campaign or cohort, and identify the highest-impact optimization opportunities.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👤</div>
+        <div class="feature-title">Audience Segmentation</div>
+        <p class="feature-desc">Create dynamic audiences from any combination of behavior, firmographic, or campaign data. Sync segments instantly to your CRM, MAP, or ad platforms.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📡</div>
+        <div class="feature-title">Attribution & Campaign Tracking</div>
+        <p class="feature-desc">Multi-touch attribution across paid, organic, email, and partner channels. Connect spend to pipeline and revenue so you know exactly what's driving growth.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Real-Time Dashboards</div>
+        <p class="feature-desc">Live data refreshing every 30 seconds. Set threshold alerts so you know the moment traffic spikes, conversions drop, or a campaign goes live and underperforms.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <div class="feature-title">AI-Powered Insights</div>
+        <p class="feature-desc">Acme's insight engine surfaces anomalies, trend shifts, and growth opportunities automatically — so your team spends time acting on data, not hunting for it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it Works -->
+<div class="hiw-section">
+  <div class="hiw-inner">
+    <h2 class="hiw-heading">Up and running in three steps</h2>
+    <p class="hiw-sub">Most teams go from sign-up to live data in under 30 minutes.</p>
+    <div class="hiw-steps">
+      <div class="hiw-step">
+        <div class="step-num">1</div>
+        <div class="step-title">Connect your data sources</div>
+        <p class="step-desc">Drop a lightweight JavaScript tag on your site or connect via API. Acme also pulls data from your CRM, MAP, and ad platforms through native integrations — no engineering work needed.</p>
+      </div>
+      <div class="hiw-step">
+        <div class="step-num">2</div>
+        <div class="step-title">Define what you want to measure</div>
+        <p class="step-desc">Use Acme's point-and-click event builder to track the actions that matter most: form fills, demo requests, product activations, upgrades, and more. No code, no SQL.</p>
+      </div>
+      <div class="hiw-step">
+        <div class="step-num">3</div>
+        <div class="step-title">Share insights across your team</div>
+        <p class="step-desc">Build dashboards for every team, set up automated reports, and push key metrics to Slack. Everyone stays aligned without asking the data team for another report.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Use Cases by Team -->
+<section class="section">
+  <div class="section-inner">
+    <div class="use-cases">
+
+      <!-- Marketing -->
+      <div class="use-case">
+        <div>
+          <p class="uc-team">For Marketing</p>
+          <h2 class="uc-heading">Prove the ROI of every campaign</h2>
+          <p class="uc-body">Acme gives marketing teams full-funnel attribution so they can connect every dollar of spend to pipeline and revenue. Stop justifying budgets with vanity metrics.</p>
+          <ul class="uc-bullets">
+            <li>Multi-touch attribution across 20+ channels</li>
+            <li>UTM tracking and campaign performance scoring</li>
+            <li>Automated weekly performance reports</li>
+            <li>Direct sync to HubSpot, Marketo, and Pardot</li>
+            <li>Audience suppression and retargeting lists</li>
+          </ul>
+        </div>
+        <div class="uc-visual">
+          <svg width="100%" viewBox="0 0 360 260" fill="none">
+            <rect width="360" height="260" rx="12" fill="white"/>
+            <text x="16" y="30" font-size="13" font-weight="700" fill="#1A2E45">Campaign Attribution</text>
+            <text x="16" y="46" font-size="11" fill="#6B7280">Last 30 days · All channels</text>
+            <!-- Bar chart -->
+            <rect x="16" y="68" width="80" height="20" rx="4" fill="#6366F1"/>
+            <text x="102" y="82" font-size="11" fill="#374151" font-weight="600">Paid Search</text>
+            <text x="336" y="82" font-size="11" fill="#374151" text-anchor="end">$142K</text>
+
+            <rect x="16" y="96" width="64" height="20" rx="4" fill="#818CF8"/>
+            <text x="86" y="110" font-size="11" fill="#374151" font-weight="600">Organic</text>
+            <text x="336" y="110" font-size="11" fill="#374151" text-anchor="end">$98K</text>
+
+            <rect x="16" y="124" width="48" height="20" rx="4" fill="#A5B4FC"/>
+            <text x="70" y="138" font-size="11" fill="#374151" font-weight="600">Email</text>
+            <text x="336" y="138" font-size="11" fill="#374151" text-anchor="end">$67K</text>
+
+            <rect x="16" y="152" width="36" height="20" rx="4" fill="#34D399"/>
+            <text x="58" y="166" font-size="11" fill="#374151" font-weight="600">Social</text>
+            <text x="336" y="166" font-size="11" fill="#374151" text-anchor="end">$44K</text>
+
+            <rect x="16" y="180" width="22" height="20" rx="4" fill="#6EE7B7"/>
+            <text x="44" y="194" font-size="11" fill="#374151" font-weight="600">Partner</text>
+            <text x="336" y="194" font-size="11" fill="#374151" text-anchor="end">$29K</text>
+
+            <line x1="16" y1="214" x2="344" y2="214" stroke="#E5E7EB" stroke-width="1"/>
+            <text x="16" y="230" font-size="11" fill="#6B7280">Total attributed pipeline</text>
+            <text x="344" y="230" font-size="13" fill="#1A2E45" font-weight="700" text-anchor="end">$380K</text>
+            <text x="16" y="248" font-size="11" fill="#22C55E" font-weight="600">↑ 24% vs prior period</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Product -->
+      <div class="use-case reverse">
+        <div>
+          <p class="uc-team">For Product</p>
+          <h2 class="uc-heading">Understand how users experience your product</h2>
+          <p class="uc-body">Map the customer journey from first visit to activation to expansion. Identify friction points, track feature adoption, and measure the impact of every product change.</p>
+          <ul class="uc-bullets">
+            <li>Event-based tracking with no-code setup</li>
+            <li>Activation and onboarding funnel analysis</li>
+            <li>Feature adoption and retention cohorts</li>
+            <li>A/B test result measurement</li>
+            <li>In-app behavior heatmaps and session replays</li>
+          </ul>
+        </div>
+        <div class="uc-visual">
+          <svg width="100%" viewBox="0 0 360 260" fill="none">
+            <rect width="360" height="260" rx="12" fill="white"/>
+            <text x="16" y="30" font-size="13" font-weight="700" fill="#1A2E45">Onboarding Funnel</text>
+            <text x="16" y="46" font-size="11" fill="#6B7280">New signups · Last 14 days</text>
+
+            <rect x="16" y="60" width="328" height="30" rx="5" fill="#6366F1" opacity="0.9"/>
+            <text x="26" y="80" font-size="11" fill="white" font-weight="600">Signed Up</text>
+            <text x="336" y="80" font-size="11" fill="white" text-anchor="end">3,241</text>
+
+            <rect x="16" y="98" width="262" height="30" rx="5" fill="#818CF8"/>
+            <text x="26" y="118" font-size="11" fill="white" font-weight="600">Completed Profile</text>
+            <text x="270" y="118" font-size="11" fill="white" text-anchor="end">2,587 · 80%</text>
+
+            <rect x="16" y="136" width="196" height="30" rx="5" fill="#A5B4FC"/>
+            <text x="26" y="156" font-size="11" fill="white" font-weight="600">Connected Integration</text>
+            <text x="204" y="156" font-size="11" fill="white" text-anchor="end">1,934 · 60%</text>
+
+            <rect x="16" y="174" width="130" height="30" rx="5" fill="#34D399"/>
+            <text x="26" y="194" font-size="11" fill="white" font-weight="600">Activated</text>
+            <text x="138" y="194" font-size="11" fill="white" text-anchor="end">1,278 · 39%</text>
+
+            <text x="16" y="236" font-size="11" fill="#EF4444" font-weight="600">↓ Drop-off: Connect Integration step (−26%)</text>
+            <text x="16" y="252" font-size="11" fill="#6B7280">Optimize this step to improve activation by est. 15%</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Revenue -->
+      <div class="use-case">
+        <div>
+          <p class="uc-team">For Revenue</p>
+          <h2 class="uc-heading">Know which accounts are ready to buy</h2>
+          <p class="uc-body">Surface high-intent accounts and equip sales with the engagement context they need to have timely, relevant conversations — without digging through tools.</p>
+          <ul class="uc-bullets">
+            <li>Account-level intent scoring and alerts</li>
+            <li>Prospect journey timeline in your CRM</li>
+            <li>Page and content engagement by account</li>
+            <li>Direct integrations with Salesforce and HubSpot</li>
+            <li>Outreach and Salesloft activity correlation</li>
+          </ul>
+        </div>
+        <div class="uc-visual">
+          <svg width="100%" viewBox="0 0 360 260" fill="none">
+            <rect width="360" height="260" rx="12" fill="white"/>
+            <text x="16" y="30" font-size="13" font-weight="700" fill="#1A2E45">High-Intent Accounts</text>
+            <text x="16" y="46" font-size="11" fill="#6B7280">Trending up this week</text>
+
+            <!-- Account rows -->
+            <rect x="16" y="56" width="328" height="40" rx="6" fill="#F9FAFB"/>
+            <circle cx="36" cy="76" r="10" fill="#6366F1"/>
+            <text x="36" y="80" font-size="8" fill="white" text-anchor="middle" font-weight="700">NV</text>
+            <text x="54" y="72" font-size="12" fill="#1A2E45" font-weight="600">NovaTech Inc.</text>
+            <text x="54" y="86" font-size="10" fill="#6B7280">12 visits · Pricing page × 4</text>
+            <rect x="284" y="64" width="56" height="20" rx="10" fill="#DCFCE7"/>
+            <text x="312" y="78" font-size="10" fill="#16A34A" font-weight="700" text-anchor="middle">Score 94</text>
+
+            <rect x="16" y="104" width="328" height="40" rx="6" fill="#F9FAFB"/>
+            <circle cx="36" cy="124" r="10" fill="#818CF8"/>
+            <text x="36" y="128" font-size="8" fill="white" text-anchor="middle" font-weight="700">PX</text>
+            <text x="54" y="120" font-size="12" fill="#1A2E45" font-weight="600">Praxis Systems</text>
+            <text x="54" y="134" font-size="10" fill="#6B7280">8 visits · Demo page × 2</text>
+            <rect x="284" y="112" width="56" height="20" rx="10" fill="#DCFCE7"/>
+            <text x="312" y="126" font-size="10" fill="#16A34A" font-weight="700" text-anchor="middle">Score 87</text>
+
+            <rect x="16" y="152" width="328" height="40" rx="6" fill="#F9FAFB"/>
+            <circle cx="36" cy="172" r="10" fill="#34D399"/>
+            <text x="36" y="176" font-size="8" fill="white" text-anchor="middle" font-weight="700">OW</text>
+            <text x="54" y="168" font-size="12" fill="#1A2E45" font-weight="600">Onyx Worldwide</text>
+            <text x="54" y="182" font-size="10" fill="#6B7280">6 visits · Case study × 3</text>
+            <rect x="284" y="160" width="56" height="20" rx="10" fill="#FEF9C3"/>
+            <text x="312" y="174" font-size="10" fill="#A16207" font-weight="700" text-anchor="middle">Score 71</text>
+
+            <rect x="16" y="204" width="328" height="40" rx="6" fill="#F9FAFB"/>
+            <circle cx="36" cy="224" r="10" fill="#A5B4FC"/>
+            <text x="36" y="228" font-size="8" fill="white" text-anchor="middle" font-weight="700">BL</text>
+            <text x="54" y="220" font-size="12" fill="#1A2E45" font-weight="600">BlueLane Corp</text>
+            <text x="54" y="234" font-size="10" fill="#6B7280">5 visits · Integration docs × 5</text>
+            <rect x="284" y="212" width="56" height="20" rx="10" fill="#FEF9C3"/>
+            <text x="312" y="226" font-size="10" fill="#A16207" font-weight="700" text-anchor="middle">Score 68</text>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Integrations -->
+<div class="integrations-section">
+  <div class="integrations-inner">
+    <h2 class="integrations-heading">Works with your stack</h2>
+    <p class="integrations-sub">Native integrations with 60+ tools — no middleware, no manual exports, no data lag.</p>
+    <div class="integrations-grid">
+      <div class="integration-badge">Salesforce CRM</div>
+      <div class="integration-badge">HubSpot</div>
+      <div class="integration-badge">Marketo</div>
+      <div class="integration-badge">Pardot</div>
+      <div class="integration-badge">Eloqua</div>
+      <div class="integration-badge">Outreach</div>
+      <div class="integration-badge">Salesloft</div>
+      <div class="integration-badge">6sense</div>
+      <div class="integration-badge">Demandbase</div>
+      <div class="integration-badge">Google Ads</div>
+      <div class="integration-badge">LinkedIn Ads</div>
+      <div class="integration-badge">Slack</div>
+      <div class="integration-badge">Snowflake</div>
+      <div class="integration-badge">BigQuery</div>
+      <div class="integration-badge">Segment</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-card">
+    <h2 class="cta-heading">See Acme in action</h2>
+    <p class="cta-sub">Join 2,000+ teams using Acme to understand their customers and grow faster.</p>
+    <a href="#" class="btn btn-primary">Request a demo</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-row">
+    <span class="footer-logo">Acme</span>
+    <div class="footer-links-row">
+      <a href="product.html">Product</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="customers.html">Customers</a>
+      <a href="acme-landing.html">Home</a>
+    </div>
+    <a href="#" class="btn btn-primary" style="font-size:13px; padding:10px 22px;">Contact Us</a>
+  </div>
+  <div class="footer-copy">© 2024 Acme Analytics, Inc. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

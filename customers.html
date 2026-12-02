@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers - Acme Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal: #3BADA7; --teal-dark: #2E8C87; --teal-light: #E5F5F4;
+      --navy: #1A2E45; --gray-700: #374151; --gray-500: #6B7280;
+      --gray-300: #D1D5DB; --gray-100: #F3F4F6; --hero-bg: #EBF0F7; --white: #FFFFFF;
+    }
+    body { font-family: 'Inter', sans-serif; color: var(--navy); background: var(--white); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    nav {
+      position: sticky; top: 0; z-index: 100; background: var(--white);
+      border-bottom: 1px solid rgba(0,0,0,0.06); padding: 0 48px;
+      height: 68px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-size: 22px; font-weight: 800; color: var(--navy); }
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-links a { font-size: 15px; font-weight: 500; color: var(--gray-700); transition: color 0.15s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--teal); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 28px; border-radius: 100px; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s; white-space: nowrap; }
+    .btn-primary { background: var(--teal); color: var(--white); }
+    .btn-primary:hover { background: var(--teal-dark); }
+
+    /* Hero */
+    .page-hero { padding: 80px 48px; background: var(--hero-bg); text-align: center; }
+    .hero-eyebrow { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 16px; }
+    .hero-heading { font-size: 52px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.1; color: var(--navy); margin-bottom: 20px; }
+    .hero-sub { font-size: 18px; color: var(--gray-500); line-height: 1.65; max-width: 520px; margin: 0 auto; }
+
+    /* Stats strip */
+    .stats-strip { background: var(--navy); padding: 48px; }
+    .stats-row { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
+    .strip-num { font-size: 44px; font-weight: 800; letter-spacing: -1px; color: var(--white); line-height: 1; margin-bottom: 6px; }
+    .strip-num span { color: var(--teal); }
+    .strip-label { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.4; }
+
+    /* Case studies */
+    .cases-section { padding: 80px 48px; }
+    .cases-inner { max-width: 1120px; margin: 0 auto; }
+    .case-study { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-bottom: 96px; }
+    .case-study:last-child { margin-bottom: 0; }
+    .case-study.reverse { direction: rtl; }
+    .case-study.reverse > * { direction: ltr; }
+
+    .cs-industry { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 12px; }
+    .cs-company { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; color: var(--navy); margin-bottom: 6px; }
+    .cs-tagline { font-size: 15px; color: var(--gray-500); margin-bottom: 24px; }
+    .cs-quote { font-size: 20px; font-weight: 600; color: var(--navy); line-height: 1.5; margin-bottom: 20px; padding: 20px 24px; border-left: 3px solid var(--teal); background: var(--hero-bg); border-radius: 0 12px 12px 0; }
+    .cs-attr { font-size: 13px; font-weight: 600; color: var(--gray-500); margin-bottom: 28px; }
+    .cs-body { font-size: 15px; color: var(--gray-500); line-height: 1.75; margin-bottom: 28px; }
+    .cs-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .result-card { background: var(--hero-bg); border-radius: 12px; padding: 20px; text-align: center; }
+    .result-num { font-size: 28px; font-weight: 800; color: var(--teal); letter-spacing: -0.5px; }
+    .result-label { font-size: 12px; color: var(--gray-500); line-height: 1.4; margin-top: 4px; }
+    .cs-visual { background: var(--gray-100); border-radius: 20px; padding: 32px; }
+
+    .cs-card { background: var(--white); border-radius: 16px; padding: 24px; border: 1px solid var(--gray-300); margin-bottom: 16px; }
+    .cs-card:last-child { margin-bottom: 0; }
+    .cs-card-heading { font-size: 13px; font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
+    .cs-metric-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .cs-metric-label { font-size: 13px; color: var(--gray-700); }
+    .cs-metric-val { font-size: 13px; font-weight: 700; color: var(--navy); }
+    .cs-metric-delta { font-size: 12px; color: #22C55E; font-weight: 600; }
+    .progress-bar { height: 6px; background: var(--gray-100); border-radius: 3px; margin-top: 4px; margin-bottom: 10px; }
+    .progress-fill { height: 100%; border-radius: 3px; background: var(--teal); }
+
+    /* Testimonial grid */
+    .testimonials-section { background: var(--gray-100); padding: 80px 48px; }
+    .testimonials-inner { max-width: 1120px; margin: 0 auto; }
+    .testimonials-heading { font-size: 36px; font-weight: 800; letter-spacing: -0.6px; color: var(--navy); text-align: center; margin-bottom: 48px; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .tcard { background: var(--white); border-radius: 16px; padding: 28px; }
+    .tcard-stars { color: #F59E0B; font-size: 14px; margin-bottom: 14px; }
+    .tcard-quote { font-size: 15px; color: var(--gray-700); line-height: 1.65; margin-bottom: 20px; }
+    .tcard-author { display: flex; align-items: center; gap: 12px; }
+    .tcard-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--teal); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+    .tcard-name { font-size: 13px; font-weight: 700; color: var(--navy); }
+    .tcard-role { font-size: 12px; color: var(--gray-500); }
+
+    /* Industries */
+    .industries-section { padding: 80px 48px; }
+    .industries-inner { max-width: 1120px; margin: 0 auto; text-align: center; }
+    .industries-heading { font-size: 36px; font-weight: 800; letter-spacing: -0.6px; color: var(--navy); margin-bottom: 12px; }
+    .industries-sub { font-size: 16px; color: var(--gray-500); max-width: 500px; margin: 0 auto 48px; }
+    .industries-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .industry-card { background: var(--hero-bg); border-radius: 16px; padding: 28px 20px; text-align: center; }
+    .industry-icon { font-size: 28px; margin-bottom: 10px; }
+    .industry-name { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .industry-desc { font-size: 13px; color: var(--gray-500); line-height: 1.5; }
+
+    /* CTA */
+    .cta-section { padding: 80px 48px; }
+    .cta-card { background: var(--hero-bg); border-radius: 28px; padding: 72px; text-align: center; max-width: 1120px; margin: 0 auto; }
+    .cta-heading { font-size: 40px; font-weight: 800; letter-spacing: -0.8px; color: var(--navy); margin-bottom: 14px; }
+    .cta-sub { font-size: 16px; color: var(--gray-500); max-width: 440px; margin: 0 auto 32px; line-height: 1.65; }
+
+    /* Footer */
+    footer { background: var(--navy); padding: 48px; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; }
+    .footer-logo { font-size: 20px; font-weight: 800; color: var(--white); }
+    .footer-links-row { display: flex; gap: 28px; }
+    .footer-links-row a { font-size: 13px; color: rgba(255,255,255,0.5); transition: color 0.15s; }
+    .footer-links-row a:hover { color: var(--white); }
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,0.3); margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); text-align: center; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="acme-landing.html" class="nav-logo">Acme</a>
+  <ul class="nav-links">
+    <li><a href="product.html">Product</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="customers.html" class="active">Customers</a></li>
+    <li><a href="acme-landing.html#resources">Resources</a></li>
+    <li><a href="acme-landing.html#about">About Us</a></li>
+  </ul>
+  <a href="#" class="btn btn-primary">Contact Us</a>
+</nav>
+
+<!-- Hero -->
+<div class="page-hero">
+  <p class="hero-eyebrow">Customer Stories</p>
+  <h1 class="hero-heading">Trusted by teams<br>that run on data</h1>
+  <p class="hero-sub">See how leading companies use Acme to understand their customers, optimize performance, and grow faster.</p>
+</div>
+
+<!-- Stats strip -->
+<div class="stats-strip">
+  <div class="stats-row">
+    <div>
+      <div class="strip-num">2,000<span>+</span></div>
+      <div class="strip-label">Companies using Acme worldwide</div>
+    </div>
+    <div>
+      <div class="strip-num">$<span>4.2B</span></div>
+      <div class="strip-label">Pipeline influenced by Acme data</div>
+    </div>
+    <div>
+      <div class="strip-num">35<span>%</span></div>
+      <div class="strip-label">Average improvement in conversion rate</div>
+    </div>
+    <div>
+      <div class="strip-num">4.8<span>/5</span></div>
+      <div class="strip-label">Average customer satisfaction score</div>
+    </div>
+  </div>
+</div>
+
+<!-- Case Studies -->
+<section class="cases-section">
+  <div class="cases-inner">
+
+    <!-- Case Study 1: NovaTech -->
+    <div class="case-study">
+      <div>
+        <p class="cs-industry">B2B SaaS · 450 employees</p>
+        <h2 class="cs-company">NovaTech Inc.</h2>
+        <p class="cs-tagline">Enterprise workflow automation platform</p>
+        <div class="cs-quote">"Acme gave us a single source of truth for the first time. We went from debating numbers in every meeting to making decisions in minutes."</div>
+        <p class="cs-attr">— Rachel Kim, VP Marketing, NovaTech Inc.</p>
+        <p class="cs-body">NovaTech was running four separate analytics tools — one for web traffic, one for product usage, one for campaign attribution, and a custom SQL dashboard that only two people knew how to use. When their CMO asked why conversion rates had dropped 12% in Q3, it took the team three weeks to find the answer. They switched to Acme, consolidated everything into a single workspace, and built a live attribution dashboard in a single afternoon. Within 90 days, they had identified two high-performing campaign segments that had previously been invisible in their blended metrics — and shifted $400K in budget toward them.</p>
+        <div class="cs-results">
+          <div class="result-card">
+            <div class="result-num">3×</div>
+            <div class="result-label">Faster time-to-insight</div>
+          </div>
+          <div class="result-card">
+            <div class="result-num">$400K</div>
+            <div class="result-label">Budget reallocated to top channels</div>
+          </div>
+          <div class="result-card">
+            <div class="result-num">41%</div>
+            <div class="result-label">Increase in MQL-to-SQL conversion</div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-visual">
+        <div class="cs-card">
+          <div class="cs-card-heading">Conversion Rate by Channel</div>
+          <div class="cs-metric-row">
+            <span class="cs-metric-label">Paid Search</span>
+            <span><span class="cs-metric-val">6.8%</span> <span class="cs-metric-delta">↑ 2.1%</span></span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:68%"></div></div>
+          <div class="cs-metric-row">
+            <span class="cs-metric-label">Organic</span>
+            <span><span class="cs-metric-val">5.2%</span> <span class="cs-metric-delta">↑ 0.8%</span></span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:52%"></div></div>
+          <div class="cs-metric-row">
+            <span class="cs-metric-label">Email</span>
+            <span><span class="cs-metric-val">4.1%</span> <span class="cs-metric-delta">↑ 1.3%</span></span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:41%"></div></div>
+        </div>
+        <div class="cs-card">
+          <div class="cs-card-heading">Pipeline Impact (Q4 vs Q3)</div>
+          <div class="cs-metric-row">
+            <span class="cs-metric-label">Total pipeline</span>
+            <span><span class="cs-metric-val">$3.4M</span> <span class="cs-metric-delta">↑ 38%</span></span>
+          </div>
+          <div class="cs-metric-row">
+            <span class="cs-metric-label">Marketing-sourced</span>
+            <span><span class="cs-metric-val">$1.9M</span> <span class="cs-metric-delta">↑ 61%</span></span>
+          </div>
+          <div class="cs-metric-row">
+            <span class="cs-metric-label">Avg. deal size</span>
+            <span><span class="cs-metric-val">$48K</span> <span class="cs-metric-delta">↑ 12%</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case Study 2: Meridian Health -->
+    <div class="case-study reverse">
+      <div>
+        <p class="cs-industry">Digital Health · 1,200 employees</p>
+        <h2 class="cs-company">Meridian Health</h2>
+        <p class="cs-tagline">Patient engagement and telehealth platform</p>
+        <div class="cs-quote">"We finally understand why patients drop off during registration. Acme paid for itself in the first month."</div>
+        <p class="cs-attr">— Dr. James Okafor, Chief Product Officer, Meridian Health</p>
+        <p class="cs-body">Meridian Health's patient registration funnel was converting at 22% — a 15-point gap from their internal benchmark. Their product team had hypotheses but no data to validate them. After deploying Acme's event tracking and funnel analysis, they discovered that 68% of patients abandoned the funnel on the insurance verification step — specifically on mobile devices where the form wasn't optimized. After a targeted redesign informed by Acme's segment analysis, mobile registration conversion improved by 34 percentage points in six weeks. The improvement translated to 4,200 additional patient registrations per month at zero additional acquisition cost.</p>
+        <div class="cs-results">
+          <div class="result-card">
+            <div class="result-num">+34pt</div>
+            <div class="result-label">Mobile registration conversion lift</div>
+          </div>
+          <div class="result-card">
+            <div class="result-num">4,200</div>
+            <div class="result-label">New patient registrations per month</div>
+          </div>
+          <div class="result-card">
+            <div class="result-num">6wk</div>
+            <div class="result-label">Time to measurable results</div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-visual">
+        <div class="cs-card">
+          <div class="cs-card-heading">Registration Funnel · Mobile</div>
+          <div class="cs-metric-row">
+            <span class="cs-metric-label">Started registration</span>
+            <span class="cs-metric-val">12,400</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+          <div class="cs-metric-row">
+            <span class="cs-metric-label">Personal info step</span>
+            <span><span class="cs-metric-val">9,860</span> <span style="font-size:11px; color:#6B7280">· 80%</span></span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+          <div class="cs-metric-row">
+            <span class="cs-metric-label" style="color:#EF4444">Insurance verification ⚠</span>
+            <span><span class="cs-metric-val">3,968</span> <span style="font-size:11px; color:#EF4444">· 32% ↓↓</span></span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:32%; background:#EF4444"></div></div>
+          <div class="cs-metric-row">
+            <span class="cs-metric-label">Completed</span>
+            <span><span class="cs-metric-val">2,728</span> <span style="font-size:11px; color:#6B7280">· 22%</span></span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:22%"></div></div>
+        </div>
+        <div class="cs-card">
+          <div class="cs-card-heading">After redesign (6 weeks later)</div>
+          <div class="cs-metric-row">
+            <span class="cs-metric-label">Insurance verification</span>
+            <span><span class="cs-metric-val">8,804</span> <span class="cs-metric-delta">↑ 122%</span></span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:71%"></div></div>
+          <div class="cs-metric-row">
+            <span class="cs-metric-label">Overall conversion</span>
+            <span><span class="cs-metric-val">56%</span> <span class="cs-metric-delta">↑ 34pt</span></span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:56%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case Study 3: Callisto Commerce -->
+    <div class="case-study">
+      <div>
+        <p class="cs-industry">E-Commerce · 320 employees</p>
+        <h2 class="cs-company">Callisto Commerce</h2>
+        <p class="cs-tagline">Premium D2C apparel and lifestyle brand</p>
+        <div class="cs-quote">"Our marketing team used to argue about which channel was working. Now everyone looks at the same Acme dashboard and we just focus on what to do next."</div>
+        <p class="cs-attr">— Sofia Reyes, Head of Growth, Callisto Commerce</p>
+        <p class="cs-body">Callisto Commerce was scaling aggressively across paid social, influencer partnerships, and email — but their attribution was last-click only, which was systematically over-crediting retargeting ads and undercrediting top-of-funnel content. After switching to Acme's multi-touch attribution model, they discovered that their long-form editorial content drove 3.4× more first-touch conversions than any paid channel — but had received almost no investment. Within two quarters, they reallocated 30% of their paid budget to content and influencer programs, reducing blended CAC by $22 while maintaining revenue growth of 48% year-over-year.</p>
+        <div class="cs-results">
+          <div class="result-card">
+            <div class="result-num">$22</div>
+            <div class="result-label">Reduction in blended CAC</div>
+          </div>
+          <div class="result-card">
+            <div class="result-num">48%</div>
+            <div class="result-label">YoY revenue growth maintained</div>
+          </div>
+          <div class="result-card">
+            <div class="result-num">3.4×</div>
+            <div class="result-label">Content vs. paid first-touch lift</div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-visual">
+        <div class="cs-card">
+          <div class="cs-card-heading">First-Touch Attribution · Before Acme</div>
+          <div class="cs-metric-row">
+            <span class="cs-metric-label">Retargeting Ads</span>
+            <span class="cs-metric-val">54%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:54%; background:#6366F1"></div></div>
+          <div class="cs-metric-row">
+            <span class="cs-metric-label">Paid Social</span>
+            <span class="cs-metric-val">22%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:22%; background:#818CF8"></div></div>
+          <div class="cs-metric-row">
+            <span class="cs-metric-label">Editorial Content</span>
+            <span class="cs-metric-val">8%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:8%; background:#34D399"></div></div>
+        </div>
+        <div class="cs-card">
+          <div class="cs-card-heading">Multi-Touch Attribution · After Acme</div>
+          <div class="cs-metric-row">
+            <span class="cs-metric-label">Editorial Content</span>
+            <span><span class="cs-metric-val">38%</span> <span class="cs-metric-delta">↑ 30pt</span></span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:38%; background:#34D399"></div></div>
+          <div class="cs-metric-row">
+            <span class="cs-metric-label">Paid Social</span>
+            <span class="cs-metric-val">28%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:28%; background:#818CF8"></div></div>
+          <div class="cs-metric-row">
+            <span class="cs-metric-label">Retargeting Ads</span>
+            <span><span class="cs-metric-val">18%</span> <span style="font-size:11px; color:#EF4444">↓ 36pt</span></span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:18%; background:#6366F1"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- More testimonials -->
+<section class="testimonials-section">
+  <div class="testimonials-inner">
+    <h2 class="testimonials-heading">What our customers say</h2>
+    <div class="testimonials-grid">
+      <div class="tcard">
+        <div class="tcard-stars">★★★★★</div>
+        <p class="tcard-quote">"We evaluated six analytics platforms. Acme was the only one that the whole team — marketing, product, and sales — actually wanted to use. The UX is just that much better."</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">MT</div>
+          <div>
+            <div class="tcard-name">Marcus Tran</div>
+            <div class="tcard-role">Director of Analytics · Helix Software</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">★★★★★</div>
+        <p class="tcard-quote">"We set up Acme ourselves in an afternoon. No professional services, no six-week onboarding. The integrations with Salesforce and Marketo were particularly smooth."</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">AL</div>
+          <div>
+            <div class="tcard-name">Aisha Lewis</div>
+            <div class="tcard-role">VP Revenue Operations · Prism Technologies</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">★★★★★</div>
+        <p class="tcard-quote">"The AI insights feature is genuinely useful. It surfaces things I wouldn't have thought to look for — and it's saved us from more than one costly mistake."</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">BK</div>
+          <div>
+            <div class="tcard-name">Ben Kowalski</div>
+            <div class="tcard-role">Chief Marketing Officer · Volta Energy</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">★★★★★</div>
+        <p class="tcard-quote">"Acme replaced three tools and two manual reporting processes. We saved $60K a year in tooling costs alone — the ROI was obvious from day one."</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">PR</div>
+          <div>
+            <div class="tcard-name">Priya Reddy</div>
+            <div class="tcard-role">Head of Marketing Ops · Nexar Logistics</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">★★★★★</div>
+        <p class="tcard-quote">"The funnel analysis tool is the best I've used. We cut our time to identify and fix a leaky onboarding step from 3 weeks to 2 days."</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">JW</div>
+          <div>
+            <div class="tcard-name">Jamie Wu</div>
+            <div class="tcard-role">Senior Product Manager · Solara Fintech</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">★★★★★</div>
+        <p class="tcard-quote">"Customer support is exceptional. We had a complex Snowflake integration question at 11pm on a Friday and had a full answer within 90 minutes. Truly world-class."</p>
+        <div class="tcard-author">
+          <div class="tcard-avatar">DS</div>
+          <div>
+            <div class="tcard-name">David Schultz</div>
+            <div class="tcard-role">Data Engineering Lead · Callisto Commerce</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Industries -->
+<section class="industries-section">
+  <div class="industries-inner">
+    <h2 class="industries-heading">Built for every industry</h2>
+    <p class="industries-sub">Acme's flexibility makes it the platform of choice across sectors with complex, high-volume digital experiences.</p>
+    <div class="industries-grid">
+      <div class="industry-card">
+        <div class="industry-icon">💻</div>
+        <div class="industry-name">B2B SaaS</div>
+        <p class="industry-desc">Track activation, feature adoption, and expansion signals across the customer lifecycle.</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">🏥</div>
+        <div class="industry-name">Digital Health</div>
+        <p class="industry-desc">Optimize patient registration, engagement, and telehealth platform performance.</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">🛍️</div>
+        <div class="industry-name">E-Commerce</div>
+        <p class="industry-desc">Multi-touch attribution, funnel optimization, and audience segmentation for D2C brands.</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">🏦</div>
+        <div class="industry-name">Financial Services</div>
+        <p class="industry-desc">Compliant analytics with the depth to understand complex, multi-step financial journeys.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-card">
+    <h2 class="cta-heading">Join 2,000+ teams using Acme</h2>
+    <p class="cta-sub">See how Acme can help your team make faster, smarter decisions with your customer data.</p>
+    <a href="#" class="btn btn-primary">Request a demo</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-row">
+    <span class="footer-logo">Acme</span>
+    <div class="footer-links-row">
+      <a href="product.html">Product</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="customers.html">Customers</a>
+      <a href="acme-landing.html">Home</a>
+    </div>
+    <a href="#" class="btn btn-primary" style="font-size:13px; padding:10px 22px;">Contact Us</a>
+  </div>
+  <div class="footer-copy">© 2024 Acme Analytics, Inc. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

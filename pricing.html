@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing - Acme Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal: #3BADA7; --teal-dark: #2E8C87; --teal-light: #E5F5F4;
+      --navy: #1A2E45; --gray-700: #374151; --gray-500: #6B7280;
+      --gray-300: #D1D5DB; --gray-100: #F3F4F6; --hero-bg: #EBF0F7; --white: #FFFFFF;
+    }
+    body { font-family: 'Inter', sans-serif; color: var(--navy); background: var(--white); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    nav {
+      position: sticky; top: 0; z-index: 100; background: var(--white);
+      border-bottom: 1px solid rgba(0,0,0,0.06); padding: 0 48px;
+      height: 68px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-size: 22px; font-weight: 800; color: var(--navy); }
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-links a { font-size: 15px; font-weight: 500; color: var(--gray-700); transition: color 0.15s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--teal); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 28px; border-radius: 100px; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s; white-space: nowrap; }
+    .btn-primary { background: var(--teal); color: var(--white); }
+    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-outline { background: transparent; color: var(--navy); border: 1.5px solid var(--gray-300); }
+    .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* Hero */
+    .page-hero { padding: 80px 48px; background: var(--hero-bg); text-align: center; }
+    .hero-eyebrow { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 16px; }
+    .hero-heading { font-size: 52px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.1; color: var(--navy); margin-bottom: 20px; }
+    .hero-sub { font-size: 18px; color: var(--gray-500); line-height: 1.65; max-width: 560px; margin: 0 auto 32px; }
+    .hero-note { font-size: 13px; color: var(--gray-500); margin-top: 16px; }
+
+    /* Pricing cards */
+    .pricing-section { padding: 72px 48px; }
+    .pricing-inner { max-width: 1120px; margin: 0 auto; }
+    .pricing-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .pricing-card { border: 1.5px solid var(--gray-300); border-radius: 20px; padding: 36px; position: relative; display: flex; flex-direction: column; }
+    .pricing-card.featured { border-color: var(--teal); background: var(--navy); }
+    .popular-badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--teal); color: white; font-size: 12px; font-weight: 700; padding: 4px 16px; border-radius: 100px; white-space: nowrap; }
+    .plan-name { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal); margin-bottom: 10px; }
+    .plan-tagline { font-size: 22px; font-weight: 800; letter-spacing: -0.4px; color: var(--navy); margin-bottom: 6px; line-height: 1.2; }
+    .pricing-card.featured .plan-tagline { color: var(--white); }
+    .plan-ideal { font-size: 13px; color: var(--gray-500); margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--gray-300); }
+    .pricing-card.featured .plan-ideal { color: rgba(255,255,255,0.5); border-bottom-color: rgba(255,255,255,0.1); }
+    .plan-price-block { margin-bottom: 20px; padding: 16px 20px; background: var(--hero-bg); border-radius: 12px; text-align: center; }
+    .pricing-card.featured .plan-price-block { background: rgba(255,255,255,0.08); }
+    .plan-price-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-500); margin-bottom: 6px; }
+    .pricing-card.featured .plan-price-label { color: rgba(255,255,255,0.4); }
+    .plan-price-cta { font-size: 15px; font-weight: 700; color: var(--teal); }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 28px; flex: 1; }
+    .plan-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--gray-700); }
+    .pricing-card.featured .plan-features li { color: rgba(255,255,255,0.8); }
+    .check { color: var(--teal); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .btn-white { background: var(--white); color: var(--navy); font-weight: 700; }
+    .btn-white:hover { background: var(--gray-100); }
+
+    /* Value props strip */
+    .value-strip { background: var(--navy); padding: 56px 48px; }
+    .value-strip-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
+    .vp-icon { font-size: 28px; margin-bottom: 10px; }
+    .vp-title { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+    .vp-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+    /* Comparison table */
+    .compare-section { padding: 0 48px 72px; }
+    .compare-inner { max-width: 1120px; margin: 0 auto; }
+    .compare-heading { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; color: var(--navy); text-align: center; margin-bottom: 8px; }
+    .compare-sub { font-size: 15px; color: var(--gray-500); text-align: center; margin-bottom: 40px; }
+    .compare-table { width: 100%; border-collapse: collapse; }
+    .compare-table th { text-align: left; padding: 12px 20px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-500); background: var(--gray-100); }
+    .compare-table th:not(:first-child) { text-align: center; }
+    .compare-table td { padding: 14px 20px; font-size: 14px; color: var(--gray-700); border-bottom: 1px solid var(--gray-300); }
+    .compare-table td:not(:first-child) { text-align: center; }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table td:first-child { font-weight: 500; color: var(--navy); }
+    .tick { color: var(--teal); font-size: 16px; font-weight: 700; }
+    .dash { color: var(--gray-300); }
+    .table-section-row td { background: var(--gray-100); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-500); padding: 10px 20px; }
+
+    /* "Talk to us" banner */
+    .talk-banner { background: var(--teal-light); border: 1.5px solid var(--teal); border-radius: 16px; padding: 28px 36px; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 40px; }
+    .talk-banner-text {}
+    .talk-banner-title { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .talk-banner-desc { font-size: 14px; color: var(--gray-500); }
+
+    /* FAQ */
+    .faq-section { padding: 72px 48px; background: var(--gray-100); }
+    .faq-inner { max-width: 760px; margin: 0 auto; }
+    .faq-heading { font-size: 36px; font-weight: 800; letter-spacing: -0.6px; color: var(--navy); text-align: center; margin-bottom: 48px; }
+    .faq-item { background: var(--white); border-radius: 12px; padding: 24px 28px; margin-bottom: 12px; }
+    .faq-q { font-size: 16px; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
+    .faq-a { font-size: 14px; color: var(--gray-500); line-height: 1.7; }
+
+    /* CTA */
+    .cta-section { padding: 72px 48px; }
+    .cta-card { background: var(--hero-bg); border-radius: 28px; padding: 72px; text-align: center; max-width: 1120px; margin: 0 auto; }
+    .cta-heading { font-size: 40px; font-weight: 800; letter-spacing: -0.8px; color: var(--navy); margin-bottom: 14px; }
+    .cta-sub { font-size: 16px; color: var(--gray-500); max-width: 460px; margin: 0 auto 32px; line-height: 1.65; }
+    .cta-buttons { display: flex; gap: 12px; justify-content: center; }
+
+    /* Footer */
+    footer { background: var(--navy); padding: 48px; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; }
+    .footer-logo { font-size: 20px; font-weight: 800; color: var(--white); }
+    .footer-links-row { display: flex; gap: 28px; }
+    .footer-links-row a { font-size: 13px; color: rgba(255,255,255,0.5); transition: color 0.15s; }
+    .footer-links-row a:hover { color: var(--white); }
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,0.3); margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); text-align: center; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="acme-landing.html" class="nav-logo">Acme</a>
+  <ul class="nav-links">
+    <li><a href="product.html">Product</a></li>
+    <li><a href="pricing.html" class="active">Pricing</a></li>
+    <li><a href="customers.html">Customers</a></li>
+    <li><a href="acme-landing.html#resources">Resources</a></li>
+    <li><a href="acme-landing.html#about">About Us</a></li>
+  </ul>
+  <a href="#" class="btn btn-primary">Contact Us</a>
+</nav>
+
+<!-- Hero -->
+<div class="page-hero">
+  <p class="hero-eyebrow">Pricing</p>
+  <h1 class="hero-heading">Plans that grow with you</h1>
+  <p class="hero-sub">Acme is priced based on your team's size and scale. We'll help you find the right fit — no pressure, no guesswork.</p>
+  <a href="#" class="btn btn-primary">Talk to us about pricing</a>
+  <p class="hero-note">Most teams get a custom quote within one business day.</p>
+</div>
+
+<!-- Tier cards -->
+<section class="pricing-section">
+  <div class="pricing-inner">
+    <div class="pricing-cards">
+
+      <!-- Starter -->
+      <div class="pricing-card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-tagline">For growing teams getting started with analytics</div>
+        <p class="plan-ideal">Ideal for smaller teams ready to move from spreadsheets to a real analytics platform.</p>
+        <div class="plan-price-block">
+          <div class="plan-price-label">Pricing</div>
+          <div class="plan-price-cta">Talk to us →</div>
+        </div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Up to 500K monthly tracked users</li>
+          <li><span class="check">✓</span> 5 seats included</li>
+          <li><span class="check">✓</span> Web analytics &amp; event tracking</li>
+          <li><span class="check">✓</span> Funnel analysis (up to 5 funnels)</li>
+          <li><span class="check">✓</span> Pre-built dashboard templates</li>
+          <li><span class="check">✓</span> 3 native integrations</li>
+          <li><span class="check">✓</span> Email &amp; chat support</li>
+          <li><span class="check">✓</span> 90-day data retention</li>
+        </ul>
+        <a href="#" class="btn btn-outline" style="width:100%; justify-content:center;">Get a quote</a>
+      </div>
+
+      <!-- Growth (featured) -->
+      <div class="pricing-card featured">
+        <div class="popular-badge">Most popular</div>
+        <div class="plan-name">Growth</div>
+        <div class="plan-tagline">For teams building a data-driven culture</div>
+        <p class="plan-ideal">The full Acme platform for marketing, product, and revenue teams working in one workspace.</p>
+        <div class="plan-price-block">
+          <div class="plan-price-label">Pricing</div>
+          <div class="plan-price-cta">Talk to us →</div>
+        </div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Up to 5M monthly tracked users</li>
+          <li><span class="check">✓</span> 25 seats included</li>
+          <li><span class="check">✓</span> Everything in Starter, plus:</li>
+          <li><span class="check">✓</span> Unlimited funnels &amp; segments</li>
+          <li><span class="check">✓</span> Multi-touch attribution</li>
+          <li><span class="check">✓</span> AI-powered anomaly detection</li>
+          <li><span class="check">✓</span> All 60+ integrations</li>
+          <li><span class="check">✓</span> Custom dashboards &amp; reporting</li>
+          <li><span class="check">✓</span> Automated Slack &amp; email reports</li>
+          <li><span class="check">✓</span> 1-year data retention</li>
+          <li><span class="check">✓</span> Priority support (4h SLA)</li>
+        </ul>
+        <a href="#" class="btn btn-white" style="width:100%; justify-content:center;">Get a quote</a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="pricing-card">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-tagline">For large organisations that need unlimited scale</div>
+        <p class="plan-ideal">Custom contracts, dedicated support, advanced security, and data compliance for enterprise teams.</p>
+        <div class="plan-price-block">
+          <div class="plan-price-label">Pricing</div>
+          <div class="plan-price-cta">Custom — talk to sales →</div>
+        </div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Unlimited tracked users</li>
+          <li><span class="check">✓</span> Unlimited seats</li>
+          <li><span class="check">✓</span> Everything in Growth, plus:</li>
+          <li><span class="check">✓</span> SSO / SAML 2.0</li>
+          <li><span class="check">✓</span> Custom data retention (up to 5yr)</li>
+          <li><span class="check">✓</span> Dedicated Customer Success Manager</li>
+          <li><span class="check">✓</span> Custom SLA (99.99% uptime)</li>
+          <li><span class="check">✓</span> Private cloud / on-prem option</li>
+          <li><span class="check">✓</span> SOC 2 Type II &amp; GDPR DPA</li>
+          <li><span class="check">✓</span> Custom contract &amp; invoicing</li>
+        </ul>
+        <a href="#" class="btn btn-primary" style="width:100%; justify-content:center;">Talk to sales</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Value props -->
+<div class="value-strip">
+  <div class="value-strip-inner">
+    <div>
+      <div class="vp-icon">📅</div>
+      <div class="vp-title">Annual &amp; monthly options</div>
+      <p class="vp-desc">Annual plans include a significant discount. Ask us about multi-year pricing.</p>
+    </div>
+    <div>
+      <div class="vp-icon">🚀</div>
+      <div class="vp-title">14-day free trial</div>
+      <p class="vp-desc">No credit card required. Full access to Starter or Growth features from day one.</p>
+    </div>
+    <div>
+      <div class="vp-icon">🎓</div>
+      <div class="vp-title">Startup &amp; nonprofit discounts</div>
+      <p class="vp-desc">Qualifying early-stage companies and nonprofits receive substantial discounts. Ask us.</p>
+    </div>
+    <div>
+      <div class="vp-icon">🔒</div>
+      <div class="vp-title">No lock-in</div>
+      <p class="vp-desc">Cancel anytime. Data export is always free. We earn your business every month.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Feature Comparison Table -->
+<section class="compare-section" style="padding-top: 72px;">
+  <div class="compare-inner">
+    <h2 class="compare-heading">What's included in each plan</h2>
+    <p class="compare-sub">Every feature you need to understand — pricing unlocked when we understand your needs.</p>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th style="width:40%">Feature</th>
+          <th>Starter</th>
+          <th style="color:var(--teal)">Growth</th>
+          <th>Enterprise</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="table-section-row"><td colspan="4">Usage</td></tr>
+        <tr><td>Monthly tracked users</td><td>Up to 500K</td><td>Up to 5M</td><td>Unlimited</td></tr>
+        <tr><td>Seats</td><td>5</td><td>25</td><td>Unlimited</td></tr>
+        <tr><td>Data retention</td><td>90 days</td><td>1 year</td><td>Up to 5 years</td></tr>
+        <tr><td>Additional seats available</td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+
+        <tr class="table-section-row"><td colspan="4">Analytics</td></tr>
+        <tr><td>Web &amp; digital analytics</td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+        <tr><td>Event &amp; conversion tracking</td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+        <tr><td>Funnel analysis</td><td>5 funnels</td><td>Unlimited</td><td>Unlimited</td></tr>
+        <tr><td>Audience segmentation</td><td>Basic</td><td>Advanced</td><td>Advanced</td></tr>
+        <tr><td>Multi-touch attribution</td><td><span class="dash">—</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+        <tr><td>AI anomaly detection</td><td><span class="dash">—</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+        <tr><td>Real-time dashboards</td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+        <tr><td>Custom dashboards</td><td><span class="dash">—</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+
+        <tr class="table-section-row"><td colspan="4">Integrations</td></tr>
+        <tr><td>Native integrations</td><td>3</td><td>60+</td><td>60+</td></tr>
+        <tr><td>Salesforce CRM sync</td><td><span class="dash">—</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+        <tr><td>REST API access</td><td><span class="dash">—</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+        <tr><td>Webhook support</td><td><span class="dash">—</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+
+        <tr class="table-section-row"><td colspan="4">Security &amp; Compliance</td></tr>
+        <tr><td>SSO / SAML 2.0</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="tick">✓</span></td></tr>
+        <tr><td>SOC 2 Type II</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="tick">✓</span></td></tr>
+        <tr><td>GDPR Data Processing Agreement</td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+        <tr><td>Custom data residency</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="tick">✓</span></td></tr>
+
+        <tr class="table-section-row"><td colspan="4">Support</td></tr>
+        <tr><td>Email &amp; chat support</td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+        <tr><td>Priority support SLA</td><td><span class="dash">—</span></td><td>4-hour</td><td>1-hour</td></tr>
+        <tr><td>Dedicated Customer Success Manager</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="tick">✓</span></td></tr>
+        <tr><td>Onboarding &amp; training</td><td>Self-serve</td><td>Guided</td><td>Dedicated</td></tr>
+      </tbody>
+    </table>
+
+    <div class="talk-banner">
+      <div class="talk-banner-text">
+        <div class="talk-banner-title">Not sure which plan fits your team?</div>
+        <div class="talk-banner-desc">Tell us about your team size and use case — we'll recommend the right plan and walk you through pricing in a quick call.</div>
+      </div>
+      <a href="#" class="btn btn-primary" style="flex-shrink:0;">Talk to us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <h2 class="faq-heading">Pricing FAQ</h2>
+    <div class="faq-item">
+      <div class="faq-q">Why don't you show prices on the page?</div>
+      <p class="faq-a">Acme pricing depends on your team's tracked user volume, number of seats, and contract length. Because these vary significantly across teams, we prefer to give you an accurate quote rather than a number that may not reflect your actual cost. Most teams get a custom quote within one business day.</p>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What counts as a "tracked user"?</div>
+      <p class="faq-a">A tracked user is any unique visitor to your website or digital experience that Acme collects data on within a 30-day billing period. Returning visitors count once. We provide a free usage estimator when you speak with us to help size the right plan.</p>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I try Acme before I commit?</div>
+      <p class="faq-a">Yes — we offer a 14-day free trial on both Starter and Growth plans, no credit card required. For Enterprise, we offer a personalized demo and proof-of-concept engagement so you can validate fit before committing.</p>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do you offer annual and monthly billing?</div>
+      <p class="faq-a">Yes. Annual plans are available at a meaningful discount versus month-to-month. Multi-year agreements are available for Enterprise customers. Talk to us to get specific numbers for your situation.</p>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do you offer discounts for startups or nonprofits?</div>
+      <p class="faq-a">Yes — we have programs for qualifying early-stage startups and registered nonprofits. Discounts are meaningful. Contact us to verify eligibility and get details.</p>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What's the cancellation policy?</div>
+      <p class="faq-a">You can cancel any time. Annual plan customers who cancel receive a prorated refund for unused months. Monthly customers can cancel before their next billing date. Your data remains accessible in read-only mode for 60 days after cancellation, and data export is always free.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-card">
+    <h2 class="cta-heading">Let's find the right plan for you</h2>
+    <p class="cta-sub">Share a bit about your team and we'll put together a tailored quote — usually within one business day.</p>
+    <div class="cta-buttons">
+      <a href="#" class="btn btn-primary">Talk to us about pricing</a>
+      <a href="#" class="btn btn-outline">See the product first</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-row">
+    <span class="footer-logo">Acme</span>
+    <div class="footer-links-row">
+      <a href="product.html">Product</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="customers.html">Customers</a>
+      <a href="acme-landing.html">Home</a>
+    </div>
+    <a href="#" class="btn btn-primary" style="font-size:13px; padding:10px 22px;">Contact Us</a>
+  </div>
+  <div class="footer-copy">© 2024 Acme Analytics, Inc. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
