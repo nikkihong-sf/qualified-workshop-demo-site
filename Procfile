@@ -1,1 +1,1 @@
-web: bin/start-nginx
+web: touch /tmp/app-initialized && bin/start-nginx
