@@ -114,6 +114,43 @@
     .footer-links-row a { font-size: 13px; color: rgba(255,255,255,0.5); transition: color 0.15s; }
     .footer-links-row a:hover { color: var(--white); }
     .footer-copy { font-size: 13px; color: rgba(255,255,255,0.3); margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); text-align: center; }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; height: 60px; }
+      .nav-links { display: none; }
+      nav > .btn { display: none; }
+
+      .page-hero { padding: 48px 20px; }
+      .hero-heading { font-size: 32px; letter-spacing: -0.5px; }
+      .hero-sub { font-size: 16px; }
+
+      .pricing-section { padding: 40px 20px; }
+      .pricing-inner { max-width: 100%; }
+      .pricing-cards { grid-template-columns: 1fr; }
+
+      .value-strip { padding: 40px 20px; }
+      .value-strip-inner { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+      .compare-section { padding: 40px 20px 48px; }
+      .compare-heading { font-size: 24px; }
+      .compare-inner { overflow-x: auto; }
+      .compare-table { min-width: 560px; }
+
+      .talk-banner { flex-direction: column; align-items: flex-start; padding: 24px; }
+
+      .faq-section { padding: 48px 20px; }
+      .faq-heading { font-size: 26px; }
+
+      .cta-section { padding: 48px 20px; }
+      .cta-card { padding: 40px 24px; border-radius: 20px; }
+      .cta-heading { font-size: 28px; }
+      .cta-buttons { flex-direction: column; align-items: center; }
+      .cta-buttons .btn { width: 100%; justify-content: center; }
+
+      footer { padding: 32px 20px; }
+      .footer-row { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .footer-links-row { flex-wrap: wrap; gap: 16px; }
+    }
   </style>
   <!-- Qualified -->
   <script>
